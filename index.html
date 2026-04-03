@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="pl">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+    <title>ToDo Lista</title>
+    <style>
+      :root {
+        --color-red: #db4d4dff;
+        --color-dark-red: #9e3d3dff;
+        --color-white: #FFF6F6;
+        --color-light-blue: #8CC7C4;
+        --color-dark-blue: #2C687B;
+        --color-darker-blue: #1a3f4bff;
+        --color-green: #6C946F;
+        --color-dark-green: #476349ff;
+        --color-yellow: #f0c95eff;
+        --color-dark-yellow: #837245ff;
+        --color-text-main: #384B70;
+        --color-text-muted: #507687;
+
+        --space-sm: 8px;
+        --space-md: 16px;
+        --space-lg: 24px;
+        --space-xl: 32px;
+
+        --font-size-sm: 0.75rem;
+        --font-size-rg: 1rem;
+        --font-size-lg: 1.25rem;
+        --font-size-xl: 1.5rem;
+      }
+
+      body {
+        background-color: var(--color-white);
+        
+        color: var(--color-text-main);
+
+        height: 100%;
+
+        display: flex;
+        justify-content: center;
+
+        padding-top: 30%;
+
+        background-color: #fcd6c4ff;
+
+        font-family: "Noto Sans", sans-serif;
+        font-optical-sizing: auto;
+        font-weight: 400;
+        font-style: normal;
+        font-variation-settings: "wdth" 100;
+      }
+
+      .app {
+        background-color: var(--color-light-blue);
+        
+        width: 350px;
+
+        display: flex;
+        flex-direction: column;
+
+        font-size: var(--font-size-rg);
+      }
+
+      .app__title {
+        font-size: var(--font-size-xl);
+        text-align: center;
+
+        background: var(--color-red);
+        color: var(--color-white);
+
+        margin: 0;
+      }
+      .app__subtitle {
+        font-size: var(--font-size-lg);
+        text-align: center;
+      }
+
+      .app__header {
+        padding: var(--space-sm);
+      }
+
+      .app__add-task-btn {
+        position: fixed;
+        bottom: var(--space-xl);
+        right: var(--space-xl);
+
+        width: 64px;
+        height: 64px;
+        border-radius: 50%;
+        border: none;
+        cursor: pointer;
+
+        background-color: var(--color-green);
+        color: var(--color-white);
+        font-size: var(--font-size-xl);
+
+        display: flex;
+        justify-content: center;
+        align-items: center;
+
+        box-shadow: var(--color-dark-green) 0px 5px 0px 0px;
+        transition: all 0.2s ease;
+
+        &:hover {
+          box-shadow: var(--color-dark-green) 0px 3px 0px 0px;
+          transform: translateY(2px);
+        }
+
+        &:active {
+          box-shadow: var(--color-dark-red) 0px 0px 0px 0px;
+          transform: translateY(5px);
+        }
+      }
+
+      .filters {
+        display: flex;
+
+        justify-content: space-evenly;
+      }
+
+      .filters__btn {
+        font-family: "Noto Sans", sans-serif;
+        letter-spacing: 0.5px;
+
+        border: 0;
+        border-radius: 10px;
+
+        cursor: pointer;
+        padding: var(--space-sm) var(--space-md);
+
+        background: var(--color-dark-blue);
+        color: var(--color-light-blue);
+        box-shadow: var(--color-darker-blue) 0px 5px 0px 0px;
+
+        transition: all 0.2s ease;
+
+        &:hover {
+          box-shadow: var(--color-darker-blue) 0px 3px 0px 0px;
+        }
+
+        &:active {
+          background: var(--color-green);
+          color: var(--color-white);
+
+          box-shadow: var(--color-darker-blue) 0px 0px 0px 0px;
+          transform: translateY(3px);
+        }
+      }
+      .filters__btn--active {
+          background: var(--color-green);
+          color: var(--color-white);
+
+          box-shadow: var(--color-darker-blue) 0px 0px 0px 0px;
+          transform: translateY(3px);
+
+         &:hover {
+          box-shadow: none;
+        }
+      }
+
+      .section-separator {
+        border: none;
+
+        height: 4px;
+
+        background-color: var(--color-dark-blue);
+
+        border-radius: 5px;
+
+        margin: var(--space-md) 0;
+      }
+
+      .task-list {
+        list-style: none;
+
+        display: flex;
+
+        flex-direction: column;
+
+        gap: var(--space-sm);
+
+        padding: var(--space-sm);
+        margin: 0;
+
+        min-height: 100px;
+      }
+      .task {
+        display: flex;
+
+        justify-content: space-between;
+        align-items: center;
+
+        padding:  2px 5px;
+
+        height: 40px;
+
+        background: var(--color-dark-blue);
+        color: var(--color-light-blue);
+
+        transition: all 0.3s ease;
+
+        span {
+          margin: 0px 15px;
+        }
+      }
+      .btn {
+        font-family: "Noto Sans", sans-serif;
+        letter-spacing: 0.2px;
+
+        width: 110px;
+
+        border: 0;
+        border-radius: 10px;
+
+        cursor: pointer;
+        padding: var(--space-sm) var(--space-sm);
+
+        color: var(--color-white);
+
+        transition: all 0.2s ease;
+
+        &:active {
+          transform: translateY(1.5px);
+        }
+      }
+      .btn--green {
+        background: var(--color-green);
+        box-shadow: var(--color-dark-green) 0px 3px 0px 0px;
+
+        &:hover {
+          box-shadow: var(--color-dark-green) 0px 1.5px 0px 0px;
+        }
+
+        &:active {
+          box-shadow: var(--color-dark-green) 0px 0px 0px 0px;
+        }
+      }
+
+      .btn--yellow {
+        background: var(--color-yellow);
+        box-shadow: var(--color-dark-yellow) 0px 3px 0px 0px;
+
+        &:hover {
+          box-shadow: var(--color-dark-yellow) 0px 1.5px 0px 0px;
+        }
+
+        &:active {
+          box-shadow: var(--color-dark-yellow) 0px 0px 0px 0px;
+        }
+      }
+
+      .btn--red {
+        background: var(--color-red);
+        box-shadow: var(--color-dark-red) 0px 3px 0px 0px;
+
+        &:hover {
+          box-shadow: var(--color-dark-red) 0px 1.5px 0px 0px;
+        }
+
+        &:active {
+          box-shadow: var(--color-dark-red) 0px 0px 0px 0px;
+        }
+      }
+      
+      .modal {
+        border-radius: 10px;
+        border: 0;
+
+        padding: 0;
+
+        background: var(--color-light-blue);
+      }
+
+      .modal__container {
+        display: flex;
+        flex-direction: column;
+      }
+
+      .modal__container * {
+        margin: var(--space-sm);
+      }
+
+      .modal__title {
+        font-size: var(--font-size-xl);
+        text-align: center;
+        background: var(--color-red);
+        color: var(--color-white);
+
+        margin: 0; 
+        margin-bottom: var(--space-sm); 
+        padding: var(--space-sm);
+        border-top-left-radius: 10px;
+        border-top-right-radius: 10px;
+      }
+
+      .modal__input {
+        font-family: "Noto Sans", sans-serif;
+        letter-spacing: 0.2px;
+
+        padding: var(--space-sm) var(--space-sm);
+
+        border-radius: 10px;
+        border: 0;
+
+        box-shadow: 0px 3px 0px 0px var(--color-yellow);
+        outline: none;
+        transition: all 0.2s ease;
+
+        &:focus {
+          box-shadow: 0px 0px 0px 0px var(--color-yellow);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="app">
+      <h1 class="app__title">ToDo Lista</h1>
+      <header class="app__header">
+          <h2 class="app__subtitle">Filtrowanie</h2>
+          <div class="filters">
+            <button class="filters__btn filters__btn--active" id="filter-all">Wszystkie</button>
+            <button class="filters__btn" id="filter-todo">Do zrobienia</button>
+            <button class="filters__btn" id="filter-done">Zrobione</button>
+          </div>
+      </header>
+      <hr class="section-separator">
+      <ul class="task-list" id="tasksList">
+      </ul>
+      <button class="app__add-task-btn" id="addButton">➕</button>
+    </main>
+
+    <dialog class="modal">
+    <div class="modal__container">
+      <h2 class="modal__title">Utwórz zadanie</h2>
+      <input type="text" class="modal__input" id="modal-input" placeholder="Wpisz treść zadania...">
+      <div class="modal__actions">
+        <button class="btn btn--green" id="modal-confirm">Utwórz</button>
+        <button class="btn btn--red" id="modal-cancel">Anuluj</button>
+      </div>
+     </div>
+    </dialog>
+  </body>
+  <script>
+  const taskListElement = document.getElementById("tasksList");
+const addTaskButtonElement = document.getElementById("addButton");
+const filterButtonElement = {
+  all: document.getElementById("filter-all"),
+  todo: document.getElementById("filter-todo"),
+  done: document.getElementById("filter-done")
+};
+
+const modalElement = {
+  modal: document.querySelector(".modal"),
+  input: document.getElementById("modal-input"),
+  confirm: document.getElementById("modal-confirm"),
+  cancel: document.getElementById("modal-cancel")
+};
+
+const tasks = {
+  lastId: 0,
+  list : {
+    todo: [],
+    done: []
+  }
+};
+
+const savedTasks = localStorage.getItem('tasksState');
+if (savedTasks) {
+  const parsedTasks = JSON.parse(savedTasks);
+  tasks.lastId = parsedTasks.lastId || 0; 
+  tasks.list.todo = parsedTasks.list.todo || [];
+  tasks.list.done = parsedTasks.list.done || [];
+}
+
+const savedFilter = localStorage.getItem('activeFilter') || 'all';
+
+const prepareTaskData = (description) => { 
+  tasks.lastId++;
+
+  return {
+    id: tasks.lastId,
+    desc: description,
+    isDone: false
+  };
+};
+
+const createTask = (taskData) => {
+  const taskElement = document.createElement("li");
+  taskElement.classList.add("task");
+
+  if (taskData.isDone) {
+    taskElement.classList.add("task--done");
+  };
+
+  taskElement.innerHTML = `
+    <span class="task__desc">${taskData.desc}</span>
+    <span class="task__id">${taskData.id}</span>
+    <div class="task__buttons">
+      <button class="btn ${taskData.isDone ? 'btn--yellow' : 'btn--green'} btn-state">
+        ${taskData.isDone ? 'Do zrobienia' : 'Gotowe'}
+      </button>
+      <button class="btn btn--red btn-delete">
+        Usuń
+      </button>
+    </div>
+  `;
+
+  const stateBtn = taskElement.querySelector('.btn-state');
+  const deleteBtn = taskElement.querySelector('.btn-delete');
+
+  stateBtn.addEventListener('click', () => changeTaskState(taskData.id, taskData.isDone));
+  
+  deleteBtn.addEventListener('click', () => deleteTask(taskData.id, taskData.isDone));
+
+  return taskElement;
+};
+
+const createList = (tasksArray) => {
+  taskListElement.innerHTML = '';
+  const tasksNodes = tasksArray.map(createTask);
+  taskListElement.append(...tasksNodes);
+
+  return `Tasks rendered succesfully.`;
+};
+
+const renderList = (filter) => {
+  let result;
+
+  if (filter === 'all') {
+    result = createList([...tasks.list.todo, ...tasks.list.done]);
+  } else if (filter === 'todo') {
+    result = createList([...tasks.list.todo]);
+  } else if (filter === 'done') {
+    result = createList([...tasks.list.done]);
+  } else {
+    result = 'Invalid filter provided, rendering nothing';
+  };
+
+  console.info(`Rendering mode: ${filter}, result: `);
+  console.info(result);
+};
+
+const applyFilter = (filter) => {
+  filterButtonElement.all.classList.remove("filters__btn--active");
+  filterButtonElement.todo.classList.remove("filters__btn--active");
+  filterButtonElement.done.classList.remove("filters__btn--active");
+
+  filterButtonElement[filter].classList.add("filters__btn--active");
+
+  localStorage.setItem('activeFilter', filter);
+
+  renderList(filter);
+};
+
+const updateLocalStorage = () => {
+  localStorage.setItem('tasksState', JSON.stringify(tasks));
+};
+
+const changeTaskState = (taskId, taskState) => {
+  if (taskState === false) {
+
+    const taskIndex = tasks.list.todo.findIndex(task => task.id === taskId);
+
+    if (taskIndex !== -1) {
+      const taskToMove = tasks.list.todo.splice(taskIndex, 1)[0];
+
+      taskToMove.isDone = true;
+      
+      tasks.list.done.push(taskToMove);
+    };
+
+  } else {
+    const taskIndex = tasks.list.done.findIndex(task => task.id === taskId);
+    
+    if (taskIndex !== -1) {
+      const taskToMove = tasks.list.done.splice(taskIndex, 1)[0];
+      
+      taskToMove.isDone = false;
+
+      tasks.list.todo.push(taskToMove);
+    };
+
+  };
+
+  updateLocalStorage();
+
+  const currentFilter = localStorage.getItem('activeFilter') || 'all';
+
+  renderList(currentFilter);
+};
+
+const deleteTask = (taskId, taskState) => {
+  if (taskState === false) {
+    const taskIndex = tasks.list.todo.findIndex(task => task.id === taskId);
+    if (taskIndex !== -1) {
+      tasks.list.todo.splice(taskIndex, 1);
+    }
+  } else {
+    const taskIndex = tasks.list.done.findIndex(task => task.id === taskId);
+    if (taskIndex !== -1) {
+      tasks.list.done.splice(taskIndex, 1);
+    }
+  }
+
+  updateLocalStorage();
+  const currentFilter = localStorage.getItem('activeFilter') || 'all';
+  renderList(currentFilter);
+};
+
+//Filters code
+filterButtonElement.all.addEventListener("click", () => applyFilter("all"));
+filterButtonElement.todo.addEventListener("click", () => applyFilter("todo"));
+filterButtonElement.done.addEventListener("click", () => applyFilter("done"));
+
+applyFilter(savedFilter);
+
+//Modal code
+
+addTaskButtonElement.addEventListener("click", () => modalElement.modal.showModal())
+
+modalElement.confirm.addEventListener("click", () => {
+  const inputField = modalElement.input;
+  const taskText = inputField.value;
+
+  const preparedTaskObj = prepareTaskData(taskText);
+  inputField.value = '';
+
+  tasks.list.todo.push(preparedTaskObj);
+  updateLocalStorage();
+
+  modalElement.modal.close();
+
+  const currentFilter = localStorage.getItem('activeFilter') || 'all';
+  renderList(currentFilter);
+});
+
+modalElement.cancel.addEventListener("click", () => modalElement.modal.close());
+  </script>
+</html>
